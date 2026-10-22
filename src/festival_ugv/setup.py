@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'go_to_goal = festival_ugv.go_to_goal:main'
         ],
     },
 )
