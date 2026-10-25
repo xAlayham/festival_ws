@@ -1,17 +1,13 @@
-#setup gazebo world for festival sim
 <sdf version='1.10'>
-<world name='festival'>
+  <world name='festival'>
     <physics name='physics' type='ignored'>
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
     </physics>
-
-    #required plugins for gazebo sim
     <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
     <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
     <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
-    
     <gravity>0 0 -9.8000000000000007</gravity>
     <magnetic_field>5.5644999999999998e-06 2.2875799999999999e-05 -4.2388400000000002e-05</magnetic_field>
     <atmosphere type='adiabatic'/>
@@ -20,8 +16,6 @@
       <background>0.699999988 0.699999988 0.699999988 1</background>
       <shadows>true</shadows>
     </scene>
-
-    #festival ground plane
     <model name='festival_ground'>
       <static>true</static>
       <pose>0 0 -0.10000000000000001 0 0 0</pose>
@@ -68,155 +62,220 @@
       </link>
       <self_collide>false</self_collide>
     </model>
-
-        <!-- ====================================== -->
-    <!-- REALISTIC OUTDOOR CONCERT STAGE        -->
-    <!-- ====================================== -->
-
-    <!-- Main raised black stage platform -->
-    <model name="concert_stage_platform">
+    <model name='concert_stage_platform'>
       <static>true</static>
-      <pose>0 10 0.6 0 0 0</pose>
-
-      <link name="platform_link">
-        <collision name="platform_collision">
+      <pose>0 10 0.59999999999999998 0 0 0</pose>
+      <link name='platform_link'>
+        <collision name='platform_collision'>
           <geometry>
             <box>
               <size>12 6 1.2</size>
             </box>
           </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
         </collision>
-
-        <visual name="platform_visual">
+        <visual name='platform_visual'>
           <geometry>
             <box>
               <size>12 6 1.2</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.08 0.08 0.08 1</ambient>
-            <diffuse>0.08 0.08 0.08 1</diffuse>
+            <ambient>0.0799999982 0.0799999982 0.0799999982 1</ambient>
+            <diffuse>0.0799999982 0.0799999982 0.0799999982 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Stage back wall -->
-    <model name="concert_stage_backdrop">
+    <model name='concert_stage_backdrop'>
       <static>true</static>
-      <pose>0 12.8 4.1 0 0 0</pose>
-
-      <link name="backdrop_link">
-        <visual name="backdrop_visual">
+      <pose>0 12.800000000000001 4.0999999999999996 0 0 0</pose>
+      <link name='backdrop_link'>
+        <visual name='backdrop_visual'>
           <geometry>
             <box>
-              <size>11.5 0.2 6</size>
+              <size>11.5 0.20000000000000001 6</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.015 0.015 0.02 1</ambient>
-            <diffuse>0.015 0.015 0.02 1</diffuse>
+            <ambient>0.0149999997 0.0149999997 0.0199999996 1</ambient>
+            <diffuse>0.0149999997 0.0149999997 0.0199999996 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Left front support tower -->
-    <model name="stage_tower_left">
+    <model name='stage_tower_left'>
       <static>true</static>
       <pose>-6 7.5 4 0 0 0</pose>
-
-      <link name="tower_link">
-        <visual name="tower_visual">
+      <link name='tower_link'>
+        <visual name='tower_visual'>
           <geometry>
             <box>
-              <size>0.3 0.3 7</size>
+              <size>0.29999999999999999 0.29999999999999999 7</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.45 0.45 0.45 1</ambient>
-            <diffuse>0.45 0.45 0.45 1</diffuse>
+            <ambient>0.449999988 0.449999988 0.449999988 1</ambient>
+            <diffuse>0.449999988 0.449999988 0.449999988 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Right front support tower -->
-    <model name="stage_tower_right">
+    <model name='stage_tower_right'>
       <static>true</static>
       <pose>6 7.5 4 0 0 0</pose>
-
-      <link name="tower_link">
-        <visual name="tower_visual">
+      <link name='tower_link'>
+        <visual name='tower_visual'>
           <geometry>
             <box>
-              <size>0.3 0.3 7</size>
+              <size>0.29999999999999999 0.29999999999999999 7</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.45 0.45 0.45 1</ambient>
-            <diffuse>0.45 0.45 0.45 1</diffuse>
+            <ambient>0.449999988 0.449999988 0.449999988 1</ambient>
+            <diffuse>0.449999988 0.449999988 0.449999988 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Left rear support tower -->
-    <model name="stage_tower_rear_left">
+    <model name='stage_tower_rear_left'>
       <static>true</static>
-      <pose>-6 12.3 4 0 0 0</pose>
-
-      <link name="tower_link">
-        <visual name="tower_visual">
+      <pose>-6 12.300000000000001 4 0 0 0</pose>
+      <link name='tower_link'>
+        <visual name='tower_visual'>
           <geometry>
             <box>
-              <size>0.3 0.3 7</size>
+              <size>0.29999999999999999 0.29999999999999999 7</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.45 0.45 0.45 1</ambient>
-            <diffuse>0.45 0.45 0.45 1</diffuse>
+            <ambient>0.449999988 0.449999988 0.449999988 1</ambient>
+            <diffuse>0.449999988 0.449999988 0.449999988 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Right rear support tower -->
-    <model name="stage_tower_rear_right">
+    <model name='stage_tower_rear_right'>
       <static>true</static>
-      <pose>6 12.3 4 0 0 0</pose>
-
-      <link name="tower_link">
-        <visual name="tower_visual">
+      <pose>6 12.300000000000001 4 0 0 0</pose>
+      <link name='tower_link'>
+        <visual name='tower_visual'>
           <geometry>
             <box>
-              <size>0.3 0.3 7</size>
+              <size>0.29999999999999999 0.29999999999999999 7</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.45 0.45 0.45 1</ambient>
-            <diffuse>0.45 0.45 0.45 1</diffuse>
+            <ambient>0.449999988 0.449999988 0.449999988 1</ambient>
+            <diffuse>0.449999988 0.449999988 0.449999988 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Horizontal roof truss -->
-    <model name="stage_roof_truss">
+    <model name='stage_roof_truss'>
       <static>true</static>
-      <pose>0 9.9 7.3 0 0 0</pose>
-
-      <link name="truss_link">
-        <visual name="truss_visual">
+      <pose>0 9.9000000000000004 7.2999999999999998 0 0 0</pose>
+      <link name='truss_link'>
+        <visual name='truss_visual'>
           <geometry>
             <box>
-              <size>12.5 0.35 0.35</size>
+              <size>12.5 0.34999999999999998 0.34999999999999998</size>
             </box>
           </geometry>
           <material>
@@ -224,213 +283,324 @@
             <diffuse>0.5 0.5 0.5 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Black canopy roof -->
-    <model name="stage_canopy">
+    <model name='stage_canopy'>
       <static>true</static>
-      <pose>0 9.9 7.55 0 0 0</pose>
-
-      <link name="canopy_link">
-        <visual name="canopy_visual">
+      <pose>0 9.9000000000000004 7.5499999999999998 0 0 0</pose>
+      <link name='canopy_link'>
+        <visual name='canopy_visual'>
           <geometry>
             <box>
-              <size>12.2 5.2 0.18</size>
+              <size>12.199999999999999 5.2000000000000002 0.17999999999999999</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.025 0.025 0.03 1</ambient>
-            <diffuse>0.025 0.025 0.03 1</diffuse>
+            <ambient>0.0250000004 0.0250000004 0.0299999993 1</ambient>
+            <diffuse>0.0250000004 0.0250000004 0.0299999993 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Left speaker stack -->
-    <model name="stage_speakers_left">
+    <model name='stage_speakers_left'>
       <static>true</static>
-      <pose>-5.2 7.1 2.7 0 0 0</pose>
-
-      <link name="speaker_link">
-        <visual name="speaker_visual">
+      <pose>-5.2000000000000002 7.0999999999999996 2.7000000000000002 0 0 0</pose>
+      <link name='speaker_link'>
+        <visual name='speaker_visual'>
           <geometry>
             <box>
-              <size>1 0.8 3.2</size>
+              <size>1 0.80000000000000004 3.2000000000000002</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.015 0.015 0.015 1</ambient>
-            <diffuse>0.015 0.015 0.015 1</diffuse>
+            <ambient>0.0149999997 0.0149999997 0.0149999997 1</ambient>
+            <diffuse>0.0149999997 0.0149999997 0.0149999997 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Right speaker stack -->
-    <model name="stage_speakers_right">
+    <model name='stage_speakers_right'>
       <static>true</static>
-      <pose>5.2 7.1 2.7 0 0 0</pose>
-
-      <link name="speaker_link">
-        <visual name="speaker_visual">
+      <pose>5.2000000000000002 7.0999999999999996 2.7000000000000002 0 0 0</pose>
+      <link name='speaker_link'>
+        <visual name='speaker_visual'>
           <geometry>
             <box>
-              <size>1 0.8 3.2</size>
+              <size>1 0.80000000000000004 3.2000000000000002</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.015 0.015 0.015 1</ambient>
-            <diffuse>0.015 0.015 0.015 1</diffuse>
+            <ambient>0.0149999997 0.0149999997 0.0149999997 1</ambient>
+            <diffuse>0.0149999997 0.0149999997 0.0149999997 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Front lighting bar -->
-    <model name="stage_lighting_bar">
+    <model name='stage_lighting_bar'>
       <static>true</static>
-      <pose>0 7.6 6.5 0 0 0</pose>
-
-      <link name="lighting_bar_link">
-        <visual name="lighting_bar_visual">
+      <pose>0 7.5999999999999996 6.5 0 0 0</pose>
+      <link name='lighting_bar_link'>
+        <visual name='lighting_bar_visual'>
           <geometry>
             <box>
-              <size>9 0.2 0.2</size>
+              <size>9 0.20000000000000001 0.20000000000000001</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.35 0.35 0.35 1</ambient>
-            <diffuse>0.35 0.35 0.35 1</diffuse>
+            <ambient>0.349999994 0.349999994 0.349999994 1</ambient>
+            <diffuse>0.349999994 0.349999994 0.349999994 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Coloured stage lights -->
-    <model name="stage_light_left">
+    <model name='stage_light_left'>
       <static>true</static>
-      <pose>-3 7.45 6.2 0 0 0</pose>
-
-      <link name="light_link">
-        <visual name="light_visual">
+      <pose>-3 7.4500000000000002 6.2000000000000002 0 0 0</pose>
+      <link name='light_link'>
+        <visual name='light_visual'>
           <geometry>
             <sphere>
               <radius>0.22</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.2 0.1 0.8 1</ambient>
-            <diffuse>0.2 0.1 0.8 1</diffuse>
-            <emissive>0.2 0.1 0.8 1</emissive>
+            <ambient>0.200000003 0.100000001 0.800000012 1</ambient>
+            <diffuse>0.200000003 0.100000001 0.800000012 1</diffuse>
+            <emissive>0.200000003 0.100000001 0.800000012 1</emissive>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <model name="stage_light_centre">
+    <model name='stage_light_centre'>
       <static>true</static>
-      <pose>0 7.45 6.2 0 0 0</pose>
-
-      <link name="light_link">
-        <visual name="light_visual">
+      <pose>0 7.4500000000000002 6.2000000000000002 0 0 0</pose>
+      <link name='light_link'>
+        <visual name='light_visual'>
           <geometry>
             <sphere>
               <radius>0.22</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.1 0.3 0.9 1</ambient>
-            <diffuse>0.1 0.3 0.9 1</diffuse>
-            <emissive>0.1 0.3 0.9 1</emissive>
+            <ambient>0.100000001 0.300000012 0.899999976 1</ambient>
+            <diffuse>0.100000001 0.300000012 0.899999976 1</diffuse>
+            <emissive>0.100000001 0.300000012 0.899999976 1</emissive>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <model name="stage_light_right">
+    <model name='stage_light_right'>
       <static>true</static>
-      <pose>3 7.45 6.2 0 0 0</pose>
-
-      <link name="light_link">
-        <visual name="light_visual">
+      <pose>3 7.4500000000000002 6.2000000000000002 0 0 0</pose>
+      <link name='light_link'>
+        <visual name='light_visual'>
           <geometry>
             <sphere>
               <radius>0.22</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.9 0.1 0.2 1</ambient>
-            <diffuse>0.9 0.1 0.2 1</diffuse>
-            <emissive>0.9 0.1 0.2 1</emissive>
+            <ambient>0.899999976 0.100000001 0.200000003 1</ambient>
+            <diffuse>0.899999976 0.100000001 0.200000003 1</diffuse>
+            <emissive>0.899999976 0.100000001 0.200000003 1</emissive>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <!-- Front safety barriers -->
-    <model name="stage_front_barrier_left">
+    <model name='stage_front_barrier_left'>
       <static>true</static>
-      <pose>-4 6.3 0.65 0 0 0</pose>
-
-      <link name="barrier_link">
-        <visual name="barrier_visual">
+      <pose>-4 6.2999999999999998 0.65000000000000002 0 0 0</pose>
+      <link name='barrier_link'>
+        <visual name='barrier_visual'>
           <geometry>
             <box>
-              <size>4 0.15 1.3</size>
+              <size>4 0.14999999999999999 1.3</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.45 0.45 0.45 1</ambient>
-            <diffuse>0.45 0.45 0.45 1</diffuse>
+            <ambient>0.449999988 0.449999988 0.449999988 1</ambient>
+            <diffuse>0.449999988 0.449999988 0.449999988 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-
-    <model name="stage_front_barrier_right">
+    <model name='stage_front_barrier_right'>
       <static>true</static>
-      <pose>4 6.3 0.65 0 0 0</pose>
-
-      <link name="barrier_link">
-        <visual name="barrier_visual">
+      <pose>4 6.2999999999999998 0.65000000000000002 0 0 0</pose>
+      <link name='barrier_link'>
+        <visual name='barrier_visual'>
           <geometry>
             <box>
-              <size>4 0.15 1.3</size>
+              <size>4 0.14999999999999999 1.3</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.45 0.45 0.45 1</ambient>
-            <diffuse>0.45 0.45 0.45 1</diffuse>
+            <ambient>0.449999988 0.449999988 0.449999988 1</ambient>
+            <diffuse>0.449999988 0.449999988 0.449999988 1</diffuse>
           </material>
         </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
       </link>
+      <self_collide>false</self_collide>
     </model>
-
-    #festival food stall
     <include>
       <uri>file:///home/hugh3z/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground_station/7</uri>
       <name>food_stall_1</name>
-      <pose>-10 3 0 0 0 0</pose>
+      <pose>-10 -10 0 0 0 0</pose>
     </include>
-   
-   #festival delivery truck
     <include>
       <uri>file:///home/hugh3z/.gz/fuel/fuel.gazebosim.org/openrobotics/models/truckdelivery/2</uri>
       <name>festival_delivery_truck</name>
-      <pose>10.009822845458984 -0.2674955427646637 -0.0037130103446542024 -0.056377100634865035 0.0011363434486011679 -1.5677899154137205</pose>
+      <pose>9.7306003570556658 -7.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
     </include>
-
-    #festival north fence
     <model name='north_fence'>
       <static>true</static>
       <pose>0 14.5 0.5 0 0 0</pose>
@@ -449,7 +619,6 @@
             <contact/>
           </surface>
         </collision>
-
         <visual name='fence_visual'>
           <geometry>
             <box>
@@ -478,8 +647,6 @@
       </link>
       <self_collide>false</self_collide>
     </model>
-
-    #the sun light for the festival world
     <light name='sun' type='directional'>
       <pose>0 0 20 0 0 0</pose>
       <cast_shadows>true</cast_shadows>
@@ -499,6 +666,5 @@
         <falloff>0</falloff>
       </spot>
     </light>
-    
   </world>
 </sdf>
