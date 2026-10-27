@@ -3,3 +3,4 @@ install/
 log/
 CLAUDE.md
 .vscode/
+__pycache__/
