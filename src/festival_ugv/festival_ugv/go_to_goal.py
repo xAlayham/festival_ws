@@ -54,7 +54,10 @@ def main():
                 last_print_time = current_print_time
     
     result = navigator.getResult()
-    if result == TaskResult.SUCCEED:
+
+    rclpy.shutdown()
+
+    if result == TaskResult.SUCCEEDED:
         print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) SUCCEEDED")
         sys.exit(0)
     elif result == TaskResult.FAILED:
@@ -66,9 +69,6 @@ def main():
     else:
         print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) RETURNED AN UNKOWN STATUS")
         sys.exit(1)
-
-    rclpy.shutdown()
-
 
 if __name__ == '__main__':
     main()
