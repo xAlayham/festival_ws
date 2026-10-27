@@ -1,14 +1,15 @@
-import sys
 import math
+import sys
 import time
 
-import rclpy
-from rclpy.utilities import remove_ros_args
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
+import rclpy
 from rclpy.duration import Duration
+from rclpy.utilities import remove_ros_args
 
-TIMEOUT_SECS = 10.0
+TIMEOUT_SECS = 60.0
+
 
 def main():
     args = remove_ros_args(sys.argv)[1:]
@@ -53,35 +54,39 @@ def main():
         if feedback:
             navigation_time = Duration.from_msg(feedback.navigation_time)
             if navigation_time > Duration(seconds=TIMEOUT_SECS) and not timed_out:
-                print(f"Goal ({x:.2f}, {y:.2f}, {yaw_deg:.2f}°) TIMED OUT after {TIMEOUT_SECS} seconds, task CANCELLED.")
+                print(
+                    f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.2f}°) TIMED OUT '
+                    f'after {TIMEOUT_SECS} seconds, task CANCELLED.'
+                )
                 navigator.cancelTask()
                 timed_out = True
 
             current_print_time = time.time()
             if current_print_time - last_print_time >= 1.0:
-                print(f"Distance remaining: {feedback.distance_remaining:.2f} m")
+                print(f'Distance remaining: {feedback.distance_remaining:.2f} m')
                 last_print_time = current_print_time
-    
+
     result = navigator.getResult()
 
     rclpy.shutdown()
 
     if result == TaskResult.SUCCEEDED:
-        print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) SUCCEEDED")
+        print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) SUCCEEDED')
         sys.exit(0)
     elif result == TaskResult.FAILED:
-        print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) FAILED")
+        print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) FAILED')
         sys.exit(1)
     elif result == TaskResult.CANCELED:
         if timed_out:
-            print(f"Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) CANCELED (timeout)")
+            print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) CANCELED (timeout)')
             sys.exit(1)
         else:
-            print(f"Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) CANCELED")
+            print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) CANCELED')
             sys.exit(1)
     else:
-        print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) RETURNED AN UNKOWN STATUS")
+        print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) RETURNED AN UNKNOWN STATUS')
         sys.exit(1)
+
 
 if __name__ == '__main__':
     main()
