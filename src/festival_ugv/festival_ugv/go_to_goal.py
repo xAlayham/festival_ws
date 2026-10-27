@@ -1,5 +1,6 @@
 import sys
 import math
+import time
 
 import rclpy
 from rclpy.utilities import remove_ros_args
@@ -42,9 +43,15 @@ def main():
 
     print(f'Sending goal: x={x}, y={y}, yaw={yaw_deg} deg')
     navigator.goToPose(goal_pose)
+    last_print_time = 0.0
 
     while not navigator.isTaskComplete():
-        pass
+        feedback = navigator.getFeedback()
+        if feedback:
+            current_print_time = time.time()
+        if current_print_time - last_print_time >= 1.0:
+            print(f"Distance remaining: {feedback.distance_remaining:.2f}")
+            last_print_time = current_print_time
 
     rclpy.shutdown()
 
