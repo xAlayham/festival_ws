@@ -5,7 +5,7 @@ import time
 import rclpy
 from rclpy.utilities import remove_ros_args
 from geometry_msgs.msg import PoseStamped
-from nav2_simple_commander.robot_navigator import BasicNavigator
+from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
 
 def main():
@@ -49,9 +49,23 @@ def main():
         feedback = navigator.getFeedback()
         if feedback:
             current_print_time = time.time()
-        if current_print_time - last_print_time >= 1.0:
-            print(f"Distance remaining: {feedback.distance_remaining:.2f}")
-            last_print_time = current_print_time
+            if current_print_time - last_print_time >= 1.0:
+                print(f"Distance remaining: {feedback.distance_remaining:.2f} m")
+                last_print_time = current_print_time
+    
+    result = navigator.getResult()
+    if result == TaskResult.SUCCEED:
+        print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) SUCCEEDED")
+        sys.exit(0)
+    elif result == TaskResult.FAILED:
+        print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) FAILED")
+        sys.exit(1)
+    elif result == TaskResult.CANCELED:
+        print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) WAS CANCELED")
+        sys.exit(1)
+    else:
+        print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) RETURNED AN UNKOWN STATUS")
+        sys.exit(1)
 
     rclpy.shutdown()
 
