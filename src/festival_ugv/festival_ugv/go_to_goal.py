@@ -6,7 +6,9 @@ import rclpy
 from rclpy.utilities import remove_ros_args
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
+from rclpy.duration import Duration
 
+TIMEOUT_SECS = 10.0
 
 def main():
     args = remove_ros_args(sys.argv)[1:]
@@ -44,10 +46,17 @@ def main():
     print(f'Sending goal: x={x}, y={y}, yaw={yaw_deg} deg')
     navigator.goToPose(goal_pose)
     last_print_time = 0.0
+    timed_out = False
 
     while not navigator.isTaskComplete():
         feedback = navigator.getFeedback()
         if feedback:
+            navigation_time = Duration.from_msg(feedback.navigation_time)
+            if navigation_time > Duration(seconds=TIMEOUT_SECS) and not timed_out:
+                print(f"Goal ({x:.2f}, {y:.2f}, {yaw_deg:.2f}°) TIMED OUT after {TIMEOUT_SECS} seconds, task CANCELLED.")
+                navigator.cancelTask()
+                timed_out = True
+
             current_print_time = time.time()
             if current_print_time - last_print_time >= 1.0:
                 print(f"Distance remaining: {feedback.distance_remaining:.2f} m")
@@ -64,8 +73,12 @@ def main():
         print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) FAILED")
         sys.exit(1)
     elif result == TaskResult.CANCELED:
-        print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) WAS CANCELED")
-        sys.exit(1)
+        if timed_out:
+            print(f"Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) CANCELED (timeout)")
+            sys.exit(1)
+        else:
+            print(f"Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) CANCELED")
+            sys.exit(1)
     else:
         print(f"Goal ({x:.2f}. {y:.2f}, {yaw_deg:.1f}) RETURNED AN UNKOWN STATUS")
         sys.exit(1)
