@@ -591,16 +591,20 @@
       </link>
       <self_collide>false</self_collide>
     </model>
+    
+    <! festival food stall and delivery truck>
     <include>
       <uri>file:///home/hugh3z/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground_station/7</uri>
       <name>food_stall_1</name>
       <pose>-10 -10 0 0 0 0</pose>
     </include>
+
     <include>
       <uri>file:///home/hugh3z/.gz/fuel/fuel.gazebosim.org/openrobotics/models/truckdelivery/2</uri>
       <name>festival_delivery_truck</name>
       <pose>9.7306003570556658 -7.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
     </include>
+
     <model name='north_fence'>
       <static>true</static>
       <pose>0 14.5 0.5 0 0 0</pose>
