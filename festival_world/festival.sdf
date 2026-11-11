@@ -604,6 +604,24 @@
       <name>festival_delivery_truck</name>
       <pose>9.7306003570556658 -7.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
     </include>
+    
+    <include>
+      <uri>file:///home/hugh3z/.gz/fuel/fuel.gazebosim.org/openrobotics/models/truckdelivery/2</uri>
+      <name>festival_delivery_truck2</name>
+      <pose>9.7306003570556658 0.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
+    </include>
+
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/LitterBin</uri>
+      <name>festival_litter_bin</name>
+      <pose>9.7306003570556658 -4.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
+    </include>
+
+     <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/LitterBin</uri>
+      <name>festival_litter_bin2</name>
+      <pose>9.7306003570556658 -3.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
+    </include>
 
     <model name='north_fence'>
       <static>true</static>
