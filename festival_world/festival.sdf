@@ -592,35 +592,36 @@
       <self_collide>false</self_collide>
     </model>
     
-    <! festival food stall and delivery truck>
+    <!-- Festival food stall and delivery trucks -->
     <include>
-      <uri>file:///home/hugh3z/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground_station/7</uri>
-      <name>food_stall_1</name>
-      <pose>-10 -10 0 0 0 0</pose>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/ground_station/7</uri>
+        <name>food_stall_1</name>
+        <pose>-10 -10 0 0 0 0</pose>
     </include>
 
     <include>
-      <uri>file:///home/hugh3z/.gz/fuel/fuel.gazebosim.org/openrobotics/models/truckdelivery/2</uri>
-      <name>festival_delivery_truck</name>
-      <pose>9.7306003570556658 -7.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
-    </include>
-    
-    <include>
-      <uri>file:///home/hugh3z/.gz/fuel/fuel.gazebosim.org/openrobotics/models/truckdelivery/2</uri>
-      <name>festival_delivery_truck2</name>
-      <pose>9.7306003570556658 0.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/TruckDelivery</uri>
+        <name>festival_delivery_truck</name>
+        <pose>9.7306 -7.058 0.0085 -0.0564 0.0011 -1.5678</pose>
     </include>
 
     <include>
-      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/LitterBin</uri>
-      <name>festival_litter_bin</name>
-      <pose>9.7306003570556658 -4.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/TruckDelivery</uri>
+        <name>festival_delivery_truck2</name>
+        <pose>9.7306 0.058 0.0085 -0.0564 0.0011 -1.5678</pose>
     </include>
 
-     <include>
-      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/LitterBin</uri>
-      <name>festival_litter_bin2</name>
-      <pose>9.7306003570556658 -3.0580000877380371 0.0084793101996182701 -0.056377100634865077 0.001136343448601154 -1.5677899154137211</pose>
+    <!-- Festival litter bins -->
+    <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/LitterBin</uri>
+        <name>festival_litter_bin</name>
+        <pose>9.7306 -4.058 0.0085 -0.0564 0.0011 -1.5678</pose>
+    </include>
+
+    <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/LitterBin</uri>
+        <name>festival_litter_bin2</name>
+        <pose>9.7306 -3.058 0.0085 -0.0564 0.0011 -1.5678</pose>
     </include>
 
     <model name='north_fence'>
