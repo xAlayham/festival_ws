@@ -689,46 +689,5 @@
         <falloff>0</falloff>
       </spot>
     </light>
-
-    <!-- Actors -->
-
-    <%
-    total = 5
-    for i in (0..total-1)
-      for j in (1..total)
-  %>
- 
-  <actor name="actor_<%= 10*i+j %>">
-      <skin>
-      <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
-      <scale>1.0</scale>
-      </skin>
-      <animation name="talk_b">
-      <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
-      <scale>0.055</scale>
-      <interpolate_x>true</interpolate_x>
-      </animation>
-      <script>
-      <loop>true</loop>
-      <auto_start>true</auto_start>
-      <trajectory id="<%= 10*i+j %>" type="talk_b">
-          <waypoint>
-          <time>0</time>
-          <pose><%= -5 + 2*j %> <%= 5 + -2*i %> 1.0 0 0 0</pose>
-          </waypoint>
-          <waypoint>
-          <time>30</time>
-          <pose><%= -5 + 2*j %> <%= 5 + -2*i %> 1.0 0 0 0</pose>
-          </waypoint>
-      </trajectory>
-      </script>
-  </actor>
- 
-  <%
-      end
-    end
-  %>
-
-
   </world>
 </sdf>
