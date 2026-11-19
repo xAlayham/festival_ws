@@ -4,3 +4,4 @@ log/
 CLAUDE.md
 .vscode/
 __pycache__/
+.DS_Store
