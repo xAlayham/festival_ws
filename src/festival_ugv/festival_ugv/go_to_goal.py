@@ -10,31 +10,10 @@ from rclpy.utilities import remove_ros_args
 
 TIMEOUT_SECS = 60.0
 
-
-def main():
-    args = remove_ros_args(sys.argv)[1:]
-
-    if len(args) != 3:
-        print('Usage: go_to_goal <x> <y> <yaw_degrees>')
-        sys.exit(1)
-
-    try:
-        x = float(args[0])
-        y = float(args[1])
-        yaw_deg = float(args[2])
-    except ValueError:
-        print('x, y and yaw must be numbers')
-        print('Usage: go_to_goal <x> <y> <yaw_degrees>')
-        sys.exit(1)
-
+def navigate(navigator, x, y, yaw_deg):
     theta = math.radians(yaw_deg)
     qz = math.sin(theta / 2)
     qw = math.cos(theta / 2)
-
-    rclpy.init()
-    navigator = BasicNavigator()
-
-    navigator.waitUntilNav2Active(localizer='slam_toolbox')
 
     goal_pose = PoseStamped()
     goal_pose.header.frame_id = 'map'
@@ -68,23 +47,55 @@ def main():
 
     result = navigator.getResult()
 
-    rclpy.shutdown()
-
     if result == TaskResult.SUCCEEDED:
         print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) SUCCEEDED')
-        sys.exit(0)
     elif result == TaskResult.FAILED:
         print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) FAILED')
-        sys.exit(1)
     elif result == TaskResult.CANCELED:
         if timed_out:
             print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) CANCELED (timeout)')
-            sys.exit(1)
         else:
             print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) CANCELED')
-            sys.exit(1)
     else:
         print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) RETURNED AN UNKNOWN STATUS')
+
+    return result
+
+
+def main():
+    args = remove_ros_args(sys.argv)[1:]
+
+    if len(args) != 3:
+        print('Usage: go_to_goal <x> <y> <yaw_degrees>')
+        sys.exit(1)
+
+    try:
+        x = float(args[0])
+        y = float(args[1])
+        yaw_deg = float(args[2])
+    except ValueError:
+        print('x, y and yaw must be numbers')
+        print('Usage: go_to_goal <x> <y> <yaw_degrees>')
+        sys.exit(1)
+
+    rclpy.init()
+    navigator = BasicNavigator()
+
+    navigator.waitUntilNav2Active(localizer='slam_toolbox')
+
+    result = navigate(navigator, x, y, yaw_deg)
+
+    rclpy.shutdown()
+
+    if result == TaskResult.SUCCEEDED:
+        sys.exit(0)
+    elif result == TaskResult.FAILED:
+        sys.exit(1)
+    elif result == TaskResult.CANCELED: 
+        sys.exit(1)
+    elif result == TaskResult.UNKNOWN:
+        sys.exit(1)
+    else:
         sys.exit(1)
 
 
