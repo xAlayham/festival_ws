@@ -11,6 +11,7 @@ from rclpy.utilities import remove_ros_args
 TIMEOUT_SECS = 60.0
 
 def navigate(navigator, x, y, yaw_deg):
+
     theta = math.radians(yaw_deg)
     qz = math.sin(theta / 2)
     qw = math.cos(theta / 2)
@@ -29,9 +30,12 @@ def navigate(navigator, x, y, yaw_deg):
     timed_out = False
 
     while not navigator.isTaskComplete():
+
         feedback = navigator.getFeedback()
+
         if feedback:
             navigation_time = Duration.from_msg(feedback.navigation_time)
+
             if navigation_time > Duration(seconds=TIMEOUT_SECS) and not timed_out:
                 print(
                     f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.2f}°) TIMED OUT '
@@ -60,7 +64,6 @@ def navigate(navigator, x, y, yaw_deg):
         print(f'Goal ({x:.2f}, {y:.2f}, {yaw_deg:.1f}°) RETURNED AN UNKNOWN STATUS')
 
     return result
-
 
 def main():
     args = remove_ros_args(sys.argv)[1:]
@@ -91,7 +94,7 @@ def main():
         sys.exit(0)
     elif result == TaskResult.FAILED:
         sys.exit(1)
-    elif result == TaskResult.CANCELED: 
+    elif result == TaskResult.CANCELED:
         sys.exit(1)
     elif result == TaskResult.UNKNOWN:
         sys.exit(1)
