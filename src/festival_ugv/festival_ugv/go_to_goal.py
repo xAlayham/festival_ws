@@ -11,7 +11,6 @@ from rclpy.utilities import remove_ros_args
 TIMEOUT_SECS = 60.0
 
 def navigate(navigator, x, y, yaw_deg):
-
     theta = math.radians(yaw_deg)
     qz = math.sin(theta / 2)
     qw = math.cos(theta / 2)
