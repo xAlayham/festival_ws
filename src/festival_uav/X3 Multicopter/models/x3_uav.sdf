@@ -1,13 +1,5 @@
 <?xml version="1.0" ?>
 <!--
-  X3 UAV with the plugins it needs to fly.
-  The Fuel model only provides links/joints/sensors; Gazebo's multicopter example
-  adds the motor models and velocity controller around it, which is done here.
-  merge="true" puts the Fuel model's links/joints directly into this model, so the
-  plugins below can refer to them by name (needs SDF 1.9+, Gazebo Garden/Harmonic).
-  The Fuel model names its parts with an "X3/" prefix (X3/base_link, X3/rotor_0,
-  X3/rotor_0_joint, ...), so the plugins use those names.
-  Plugin settings follow the official gz-sim example world multicopter_velocity_control.sdf:
   https://github.com/gazebosim/gz-sim/blob/gz-sim8/examples/worlds/multicopter_velocity_control.sdf
 -->
 <sdf version="1.9">
