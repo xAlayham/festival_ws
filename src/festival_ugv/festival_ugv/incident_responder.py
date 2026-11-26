@@ -10,8 +10,8 @@ state = "IDLE"
 cargo = []
 status_publisher = None
 
-SUPPLY_X = 0.0
-SUPPLY_Y = 0.0
+SUPPLY_X = -7.0
+SUPPLY_Y = -7.0
 WAIT_SECS = 5.0
 
 def wait(navigator, seconds):
@@ -74,7 +74,7 @@ def main():
     except KeyboardInterrupt:
         pass
 
-    rclpy.shutdown()
+    rclpy.try_shutdown()
 
 
 if __name__ == '__main__':
