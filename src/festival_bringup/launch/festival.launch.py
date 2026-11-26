@@ -48,6 +48,8 @@ def generate_launch_description():
             Node(package='ros_gz_bridge', executable='parameter_bridge',
                  arguments=['/world/festival/set_pose@ros_gz_interfaces/srv/SetEntityPose',
                             '/world/festival/create@ros_gz_interfaces/srv/SpawnEntity']),
+            Node(package='festival_comms', executable='sos_beacon', parameters=[{'use_sim_time': True}],
+                 output='screen', emulate_tty=True, remappings=[('/festival/sos', '/drone/incident')]),
             Node(package='festival_ugv', executable='cargo_display',
                  parameters=[{'use_sim_time': True}], output='screen', emulate_tty=True,
                  remappings=[('/tf', '/j100_0000/tf'), ('/tf_static', '/j100_0000/tf_static')]),
