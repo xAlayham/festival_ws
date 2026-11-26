@@ -96,7 +96,6 @@ class CargoDisplay(Node):
         if pose is None:
             return
         x, y, yaw = pose
-        # boxes side by side, 0.1 m left and right of the robot centre line
         for name, side in [(self.water, 0.1), (self.first_aid, -0.1)]:
             bx = x + forward * math.cos(yaw) - side * math.sin(yaw)
             by = y + forward * math.sin(yaw) + side * math.cos(yaw)

@@ -20,7 +20,6 @@ def generate_launch_description():
             launch_arguments={'world': LaunchConfiguration('world_path')}.items())
     ])
 
-    # spawn at 0,0 so map = world coords
     jackal = IncludeLaunchDescription(os.path.join(clearpath_gz, 'robot_spawn.launch.py'),
         launch_arguments={'setup_path': setup_path, 'world': 'festival',
                           'x': '0.0', 'y': '0.0', 'yaw': '0.0', 'use_sim_time': 'true'}.items())
