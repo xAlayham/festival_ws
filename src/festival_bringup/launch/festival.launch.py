@@ -3,7 +3,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, TimerAction
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import Node, PushROSNamespace
 
 
 def generate_launch_description():
@@ -22,21 +22,25 @@ def generate_launch_description():
 
     jackal = IncludeLaunchDescription(os.path.join(clearpath_gz, 'robot_spawn.launch.py'),
         launch_arguments={'setup_path': setup_path, 'world': 'festival',
-                          'x': '0.0', 'y': '0.0', 'yaw': '0.0', 'use_sim_time': 'true'}.items())
+                          'x': '-7.0', 'y': '-7.0', 'yaw': '0.0', 'use_sim_time': 'true'}.items())
 
     slam = IncludeLaunchDescription(os.path.join(clearpath_nav2, 'slam.launch.py'),
         launch_arguments={'setup_path': setup_path, 'use_sim_time': 'true'}.items())
 
-    nav2 = IncludeLaunchDescription(os.path.join(clearpath_nav2, 'nav2.launch.py'),
-        launch_arguments={'setup_path': setup_path, 'use_sim_time': 'true'}.items())
+    nav2 = GroupAction([PushROSNamespace('j100_0000'), IncludeLaunchDescription(os.path.join(get_package_share_directory('nav2_bringup'), 'launch', 'navigation_launch.py'),
+        launch_arguments={'namespace': 'j100_0000', 'use_sim_time': 'true', 'autostart': 'true',
+                          'params_file': os.path.join(get_package_share_directory('festival_bringup'), 'config', 'nav2.yaml')}.items())])
 
     return LaunchDescription([
         world_arg,
         world,
         jackal,
+        Node(package='tf2_ros', executable='static_transform_publisher',
+             arguments=['--x', '-7.0', '--y', '-7.0', '--frame-id', 'world', '--child-frame-id', 'map'],
+             remappings=[('/tf_static', '/j100_0000/tf_static')]),
         TimerAction(period=40.0, actions=[slam]),
-        TimerAction(period=55.0, actions=[nav2]),
-        TimerAction(period=75.0, actions=[
+        TimerAction(period=70.0, actions=[nav2]),
+        TimerAction(period=85.0, actions=[
             Node(package='festival_comms', executable='bridge',
                  parameters=[bridge_cfg, {'use_sim_time': True}], output='screen'),
             Node(package='festival_ugv', executable='incident_responder',
