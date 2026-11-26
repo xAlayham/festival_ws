@@ -1,43 +1,4 @@
 #!/usr/bin/env python3
-"""
-X3 UAV node: when an actor signals its location, fly over it and publish it for the UGV.
-
-Behaviour:
-    1. Wait on the ground at home (the spawn point) until an actor's signal arrives.
-    2. Take off, fly at cruise height to above the incident, descend to hover height.
-    3. Hold over the incident for a moment, then publish its location ONCE for the ground
-       robot.
-    4. If more incidents arrived meanwhile, go to the next one. Otherwise fly home and land.
-
-The actors send their location themselves, so the camera is not used to find them.
-(The camera in models/x3_uav.sdf and its bridge lines in the launch file are now unused by
-this node; they can be removed later to save CPU in the VM.)
-
-Inputs:
-    /festival/incident        geometry_msgs/PointStamped  actor's location, frame 'world'
-                                                          (topic and type are a placeholder
-                                                          until the actor side is written)
-    /model/X3/odometry        nav_msgs/Odometry           drone position + orientation (world)
-
-Outputs:
-    /X3/incident_location     geometry_msgs/PointStamped  incident x, y, frame 'world', once
-                                                          per incident, after the drone is
-                                                          over it
-    /X3/gazebo/command/twist  geometry_msgs/Twist         velocity, drone BODY frame
-    /X3/enable                std_msgs/Bool               controller on/off
-
-Flight, 20 Hz timer (control_loop):
-    WAIT_ODOM -> IDLE -> TAKEOFF -> GO_TO_INCIDENT -> OVER_INCIDENT -> REPORT
-              -> (next incident: GO_TO_INCIDENT) or RETURN_HOME -> LAND -> IDLE
-
-Ground robot note: locations are in Gazebo 'world' coordinates. The UGV's go_to_goal uses
-the slam_toolbox 'map' frame, which starts where the UGV was spawned, so the coordination code
-must convert world -> map (subtract the UGV spawn position, undo its spawn yaw) before sending
-the goal.
-
-Run with sim time so timers follow Gazebo's /clock:
-    python3 x3_uav.py --ros-args -p use_sim_time:=true
-"""
 import math
 
 from geometry_msgs.msg import Twist
@@ -99,7 +60,6 @@ class X3Uav(Node):
         self.get_logger().info('X3 UAV node started, waiting for odometry')
 
     def now(self):
-        """Return the node clock time in seconds (sim time when use_sim_time is true)."""
         return self.get_clock().now().nanoseconds * 1e-9
 
     # ------------------------------------------------------------------ inputs
@@ -139,11 +99,9 @@ class X3Uav(Node):
         #   should match within the position tolerance.
         # - Add (x, y) to self.reported and log it.
         pass
-
     # ------------------------------------------------------------------ flight
 
     def send_velocity(self, vx, vy, vz, yaw_rate):
-        """Send a WORLD-frame velocity; the X3 controller expects the drone's BODY frame."""
         c, s = math.cos(self.yaw), math.sin(self.yaw)
         cmd = Twist()
         cmd.linear.x = c * vx + s * vy
@@ -153,12 +111,6 @@ class X3Uav(Node):
         self.cmd_pub.publish(cmd)
 
     def fly_to(self, x, y, z, yaw):
-        """
-        Do one control step towards (x, y, z) facing yaw; return True once there.
-
-        Keep calling it after arriving: it also holds the position, because the velocity
-        controller on its own slowly drifts.
-        """
         ex, ey, ez = x - self.x, y - self.y, z - self.z
         eyaw = math.atan2(math.sin(yaw - self.yaw), math.cos(yaw - self.yaw))  # wrap to +-pi
 
@@ -174,13 +126,6 @@ class X3Uav(Node):
         return distance < self.pos_tol and abs(eyaw) < self.yaw_tol
 
     def takeoff(self):
-        """
-        Do one step of climbing straight up over home to cruise height.
-
-        Return True once cruise height is reached. Call it every timer tick.
-        """
-        # Sent every tick, not once: the first messages after start-up can be lost while the
-        # publisher connects to the bridge, and then the drone would never lift off.
         self.enable_pub.publish(Bool(data=True))
 
         if self.takeoff_start_time is None:  # first call of this takeoff
@@ -264,8 +209,6 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
-        # The drone keeps its last command in Gazebo; landing on exit would need the node to
-        # keep spinning while land() runs.
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
