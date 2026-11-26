@@ -44,7 +44,7 @@ class X3Uav(Node):
 
         self.x = self.y = self.z = None     # drone position (world), None until odometry
         self.yaw = 0.0                      # drone heading (rad)
-        self.home = None                    # (x, y) where the drone started
+        self.home = None                    # (x, y) where the drone started 
         self.stage = 'WAIT_ODOM'
         self.incident = (self.incident_x, self.incident_y)
 
