@@ -8,7 +8,8 @@ import rclpy
 from rclpy.duration import Duration
 from rclpy.utilities import remove_ros_args
 
-TIMEOUT_SECS = 60.0
+TIMEOUT_SECS = 120.0
+NAMESPACE = 'j100_0000'
 
 def navigate(navigator, x, y, yaw_deg):
     theta = math.radians(yaw_deg)
@@ -81,13 +82,13 @@ def main():
         sys.exit(1)
 
     rclpy.init()
-    navigator = BasicNavigator()
+    navigator = BasicNavigator(namespace=NAMESPACE)
 
     navigator.waitUntilNav2Active(localizer='slam_toolbox')
 
     result = navigate(navigator, x, y, yaw_deg)
 
-    rclpy.shutdown()
+    rclpy.try_shutdown()
 
     if result == TaskResult.SUCCEEDED:
         sys.exit(0)

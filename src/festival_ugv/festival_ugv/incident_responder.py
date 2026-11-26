@@ -1,7 +1,7 @@
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 import rclpy
-from festival_ugv.go_to_goal import navigate
+from festival_ugv.go_to_goal import navigate, NAMESPACE
 from rclpy.duration import Duration
 from festival_interface.msg import RobotStatus
 
@@ -10,8 +10,8 @@ state = "IDLE"
 cargo = []
 status_publisher = None
 
-SUPPLY_X = 0.0
-SUPPLY_Y = 0.0
+SUPPLY_X = -7.0
+SUPPLY_Y = -7.0
 WAIT_SECS = 5.0
 
 def wait(navigator, seconds):
@@ -36,7 +36,7 @@ def publish_status():
 def main():
     global status_publisher, state, cargo
     rclpy.init()
-    navigator = BasicNavigator()
+    navigator = BasicNavigator(namespace=NAMESPACE)
     navigator.waitUntilNav2Active(localizer='slam_toolbox')
 
     navigator.create_subscription(PoseStamped, '/robot/goal', incident_callback, 10)
@@ -74,7 +74,7 @@ def main():
     except KeyboardInterrupt:
         pass
 
-    rclpy.shutdown()
+    rclpy.try_shutdown()
 
 
 if __name__ == '__main__':
