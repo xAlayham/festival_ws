@@ -691,8 +691,7 @@
     </light>
 
     <!-- Actors -->
-
-  <%
+<%
   srand(42)       # same random crowd each time
   total = 10
   gap = 1.1
@@ -706,6 +705,7 @@
       y = start_y + i*gap + (rand - 0.5)*0.8
       yaw = face + (rand - 0.5)*0.8
       delay = rand*5
+      needs_water = (i == 2 && j == 3)   # which person has the water icon
 %>
     <actor name="actor_<%= i*total + j %>">
       <skin>
@@ -732,6 +732,13 @@
         </trajectory>
       </script>
     </actor>
+<% if needs_water %>
+    <include>
+      <uri>models/water_request</uri>
+      <name>water_<%= i*total + j %></name>
+      <pose><%= x.round(2) %> <%= y.round(2) %> 2.4 0 0 0</pose>
+    </include>
+<% end %>
 <%
     end
   end
