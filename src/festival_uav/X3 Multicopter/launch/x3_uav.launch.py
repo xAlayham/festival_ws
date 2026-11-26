@@ -69,8 +69,6 @@ def generate_launch_description():
                 '/X3/gazebo/command/twist@geometry_msgs/msg/Twist]gz.msgs.Twist',
                 '/X3/enable@std_msgs/msg/Bool]gz.msgs.Boolean',
                 '/model/X3/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
-                '/X3/camera/image@sensor_msgs/msg/Image[gz.msgs.Image',
-                '/X3/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
                 '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
             ],
         ),
