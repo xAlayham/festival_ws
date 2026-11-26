@@ -1,7 +1,7 @@
 import os
-from ament_index_python.packages import get_package_share_directory
+from ament_index_python.packages import get_package_prefix, get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, TimerAction
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, GroupAction, IncludeLaunchDescription, TimerAction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node, PushROSNamespace
 
@@ -11,6 +11,8 @@ def generate_launch_description():
     clearpath_nav2 = os.path.join(get_package_share_directory('clearpath_nav2_demos'), 'launch')
     bridge_cfg = os.path.join(get_package_share_directory('festival_comms'), 'config', 'fake.yaml')
     setup_path = os.path.expanduser('~/clearpath/')
+    x3_dir = os.path.join(os.path.dirname(os.path.dirname(get_package_prefix('festival_bringup'))),
+                          'src', 'festival_uav', 'X3 Multicopter')
 
     world_arg = DeclareLaunchArgument('world_path',
         default_value=os.path.expanduser('~/projects/festival_ws/festival_world/festival'))
@@ -31,10 +33,27 @@ def generate_launch_description():
         launch_arguments={'namespace': 'j100_0000', 'use_sim_time': 'true', 'autostart': 'true',
                           'params_file': os.path.join(get_package_share_directory('festival_bringup'), 'config', 'nav2.yaml')}.items())])
 
+    x3_spawn = Node(package='ros_gz_sim', executable='create', output='screen',
+        arguments=['-world', 'festival', '-file', os.path.join(x3_dir, 'models', 'x3_uav.sdf'),
+                   '-name', 'X3', '-x', '0.0', '-y', '-8.0', '-z', '0.1'])
+
+    x3_bridge = Node(package='ros_gz_bridge', executable='parameter_bridge', name='x3_bridge',
+        output='screen',
+        arguments=['/X3/gazebo/command/twist@geometry_msgs/msg/Twist]gz.msgs.Twist',
+                   '/X3/enable@std_msgs/msg/Bool]gz.msgs.Boolean',
+                   '/model/X3/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry'])
+
+    x3_fly = ExecuteProcess(cmd=['python3', os.path.join(x3_dir, 'scripts', 'x3_uav.py'),
+                                 '--ros-args', '-p', 'use_sim_time:=true'],
+        name='x3_uav', output='screen', emulate_tty=True)
+
     return LaunchDescription([
         world_arg,
         world,
         jackal,
+        x3_spawn,
+        x3_bridge,
+        x3_fly,
         Node(package='tf2_ros', executable='static_transform_publisher',
              arguments=['--x', '-7.0', '--y', '-7.0', '--frame-id', 'world', '--child-frame-id', 'map'],
              remappings=[('/tf_static', '/j100_0000/tf_static')]),
