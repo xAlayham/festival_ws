@@ -692,7 +692,6 @@
 
     <!-- Actors -->
 
-  
     <actor name="actor_0">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -718,6 +717,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_1">
       <skin>
@@ -745,6 +745,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_2">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -770,6 +771,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_3">
       <skin>
@@ -797,6 +799,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_4">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -822,6 +825,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_5">
       <skin>
@@ -849,6 +853,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_6">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -874,6 +879,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_7">
       <skin>
@@ -901,6 +907,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_8">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -926,6 +933,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_9">
       <skin>
@@ -953,6 +961,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_10">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -978,6 +987,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_11">
       <skin>
@@ -1005,6 +1015,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_12">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1030,6 +1041,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_13">
       <skin>
@@ -1057,6 +1069,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_14">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1082,6 +1095,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_15">
       <skin>
@@ -1109,6 +1123,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_16">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1134,6 +1149,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_17">
       <skin>
@@ -1161,6 +1177,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_18">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1186,6 +1203,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_19">
       <skin>
@@ -1213,6 +1231,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_20">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1238,6 +1257,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_21">
       <skin>
@@ -1265,6 +1285,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_22">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1290,6 +1311,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_23">
       <skin>
@@ -1317,6 +1339,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_24">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1342,6 +1365,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_25">
       <skin>
@@ -1369,6 +1393,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_26">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1394,6 +1419,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_27">
       <skin>
@@ -1421,6 +1447,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_28">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1446,6 +1473,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_29">
       <skin>
@@ -1473,6 +1501,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_30">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1498,6 +1527,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_31">
       <skin>
@@ -1525,6 +1555,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_32">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1550,6 +1581,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_33">
       <skin>
@@ -1577,6 +1609,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_34">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1602,6 +1635,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_35">
       <skin>
@@ -1629,6 +1663,23 @@
       </script>
     </actor>
 
+    <model name="water_35">
+      <static>true</static>
+      <pose>0.87 -1.9 2.4 0 0 0</pose>
+      <link name="icon">
+        <visual name="icon_visual">
+          <geometry><box><size>0.3 0.3 0.3</size></box></geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>models/water_request/materials/textures/water.png</albedo_map>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+
     <actor name="actor_36">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1654,6 +1705,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_37">
       <skin>
@@ -1681,6 +1733,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_38">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1706,6 +1759,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_39">
       <skin>
@@ -1733,6 +1787,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_40">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1758,6 +1813,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_41">
       <skin>
@@ -1785,6 +1841,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_42">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1810,6 +1867,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_43">
       <skin>
@@ -1837,6 +1895,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_44">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1862,6 +1921,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_45">
       <skin>
@@ -1889,6 +1949,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_46">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1914,6 +1975,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_47">
       <skin>
@@ -1941,6 +2003,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_48">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -1966,6 +2029,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_49">
       <skin>
@@ -1993,6 +2057,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_50">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2018,6 +2083,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_51">
       <skin>
@@ -2045,6 +2111,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_52">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2070,6 +2137,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_53">
       <skin>
@@ -2097,6 +2165,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_54">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2122,6 +2191,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_55">
       <skin>
@@ -2149,6 +2219,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_56">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2174,6 +2245,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_57">
       <skin>
@@ -2201,6 +2273,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_58">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2226,6 +2299,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_59">
       <skin>
@@ -2253,6 +2327,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_60">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2278,6 +2353,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_61">
       <skin>
@@ -2305,6 +2381,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_62">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2330,6 +2407,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_63">
       <skin>
@@ -2357,6 +2435,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_64">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2382,6 +2461,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_65">
       <skin>
@@ -2409,6 +2489,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_66">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2434,6 +2515,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_67">
       <skin>
@@ -2461,6 +2543,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_68">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2486,6 +2569,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_69">
       <skin>
@@ -2513,6 +2597,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_70">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2538,6 +2623,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_71">
       <skin>
@@ -2565,6 +2651,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_72">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2590,6 +2677,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_73">
       <skin>
@@ -2617,6 +2705,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_74">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2642,6 +2731,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_75">
       <skin>
@@ -2669,6 +2759,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_76">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2694,6 +2785,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_77">
       <skin>
@@ -2721,6 +2813,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_78">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2746,6 +2839,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_79">
       <skin>
@@ -2773,6 +2867,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_80">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2798,6 +2893,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_81">
       <skin>
@@ -2825,6 +2921,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_82">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2850,6 +2947,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_83">
       <skin>
@@ -2877,6 +2975,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_84">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2902,6 +3001,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_85">
       <skin>
@@ -2929,6 +3029,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_86">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -2954,6 +3055,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_87">
       <skin>
@@ -2981,6 +3083,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_88">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -3006,6 +3109,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_89">
       <skin>
@@ -3033,6 +3137,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_90">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -3058,6 +3163,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_91">
       <skin>
@@ -3085,6 +3191,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_92">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -3110,6 +3217,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_93">
       <skin>
@@ -3137,6 +3245,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_94">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -3162,6 +3271,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_95">
       <skin>
@@ -3189,6 +3299,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_96">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -3214,6 +3325,7 @@
         </trajectory>
       </script>
     </actor>
+
 
     <actor name="actor_97">
       <skin>
@@ -3241,6 +3353,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_98">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -3267,6 +3380,7 @@
       </script>
     </actor>
 
+
     <actor name="actor_99">
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/talk_b.dae</filename>
@@ -3292,6 +3406,7 @@
         </trajectory>
       </script>
     </actor>
+
 
 
   </world>

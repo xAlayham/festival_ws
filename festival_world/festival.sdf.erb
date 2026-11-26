@@ -698,6 +698,9 @@
   start_x = -5
   start_y = -5
   face = 2.97
+  picker = Random.new
+  water_i = picker.rand(2..3)
+  water_j = picker.rand(3..5)
 
   for i in (0..total-1)
     for j in (0..total-1)
@@ -705,7 +708,7 @@
       y = start_y + i*gap + (rand - 0.5)*0.8
       yaw = face + (rand - 0.5)*0.8
       delay = rand*5
-      needs_water = (i == 2 && j == 3)   # which person has the water icon
+      needs_water = (i == water_i && j == water_j)   # which person has the water icon
 %>
     <actor name="actor_<%= i*total + j %>">
       <skin>
@@ -733,11 +736,21 @@
       </script>
     </actor>
 <% if needs_water %>
-    <include>
-      <uri>models/water_request</uri>
-      <name>water_<%= i*total + j %></name>
+    <model name="water_<%= i*total + j %>">
+      <static>true</static>
       <pose><%= x.round(2) %> <%= y.round(2) %> 2.4 0 0 0</pose>
-    </include>
+      <link name="icon">
+        <visual name="icon_visual">
+          <geometry><box><size>0.3 0.3 0.3</size></box></geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>models/water_request/materials/textures/water.png</albedo_map>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
 <% end %>
 <%
     end
