@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
             'go_to_goal = festival_ugv.go_to_goal:main',
             'incident_responder = festival_ugv.incident_responder:main',
+            'cargo_display = festival_ugv.cargo_display:main',
         ],
     },
 )
