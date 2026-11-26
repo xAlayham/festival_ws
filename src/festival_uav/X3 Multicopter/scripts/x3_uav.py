@@ -16,12 +16,9 @@ def clamp(value, limit):
 
 class X3Uav(Node):
 
-    # ------------------------------------------------------------------ setup
-
     def __init__(self):
         super().__init__('x3_uav')
 
-        # Parameters (can be overridden with --ros-args -p name:=value or a params file)
         p = self.declare_parameter
         self.cruise_height = p('cruise_height', 6.0).value      # m, clears stage/stalls/fence
         self.hover_height = p('hover_height', 4.0).value        # m, over the incident
@@ -37,17 +34,14 @@ class X3Uav(Node):
         self.land_slow_height = p('land_slow_height', 1.0).value  # m, slow down below this
         self.touchdown_height = p('touchdown_height', 0.15).value  # m, "on the ground"
 
-        # Publishers and subscribers
         self.cmd_pub = self.create_publisher(Twist, '/X3/gazebo/command/twist', 10)
         self.enable_pub = self.create_publisher(Bool, '/X3/enable', 10)
-        # Latched: sent once, and the UGV side still gets it if it subscribes later
-        # (its subscriber must also use TRANSIENT_LOCAL durability).
+
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.incident_pub = self.create_publisher(PointStamped, '/X3/incident_location', latched)
         self.create_subscription(Odometry, '/model/X3/odometry', self.odom_callback, 10)
 
-        # State
         self.x = self.y = self.z = None     # drone position (world), None until odometry
         self.yaw = 0.0                      # drone heading (rad)
         self.home = None                    # (x, y) where the drone started
@@ -56,8 +50,6 @@ class X3Uav(Node):
 
         self.create_timer(0.05, self.control_loop)  # 20 Hz
         self.get_logger().info('X3 UAV node started, waiting for odometry')
-
-    # ------------------------------------------------------------------ inputs
 
     def odom_callback(self, msg):
         p = msg.pose.pose.position
@@ -69,8 +61,6 @@ class X3Uav(Node):
         return math.atan2(2.0 * (q.w * q.z + q.x * q.y),
                           1.0 - 2.0 * (q.y * q.y + q.z * q.z))
 
-    # ------------------------------------------------------------------ output
-
     def publish_incident(self, x, y):
         msg = PointStamped()
         msg.header.frame_id = 'world'
@@ -78,8 +68,6 @@ class X3Uav(Node):
         msg.point.x, msg.point.y = x, y
         self.incident_pub.publish(msg)
         self.get_logger().info(f'Incident at ({x:.1f}, {y:.1f}) sent to the UGV')
-
-    # ------------------------------------------------------------------ flight
 
     def send_velocity(self, vx, vy, vz, yaw_rate):
         cmd = Twist()
@@ -155,7 +143,6 @@ class X3Uav(Node):
         elif self.stage == 'DONE':
             # Not IDLE: IDLE would take off again straight away.
             self.enable_pub.publish(Bool(data=False))
-
 
 def main():
     rclpy.init()
