@@ -25,6 +25,7 @@ setup(
             'bridge = festival_comms.bridge:main',
             'fake_drone = festival_comms.fake_drone:main',
             'fake_robot = festival_comms.fake_robot:main',
+            'sos_beacon = festival_comms.sos_beacon:main',
         ],
     },
 )
