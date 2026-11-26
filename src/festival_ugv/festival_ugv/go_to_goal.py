@@ -17,7 +17,7 @@ def navigate(navigator, x, y, yaw_deg):
     qw = math.cos(theta / 2)
 
     goal_pose = PoseStamped()
-    goal_pose.header.frame_id = 'map'
+    goal_pose.header.frame_id = 'world'
     goal_pose.header.stamp = navigator.get_clock().now().to_msg()
     goal_pose.pose.position.x = x
     goal_pose.pose.position.y = y

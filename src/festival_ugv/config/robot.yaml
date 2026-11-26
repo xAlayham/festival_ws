@@ -7,6 +7,10 @@ system:
   ros2:
     namespace: j100_0000
 platform:
+  extras:
+    ros_parameters:
+      platform_velocity_controller:
+        cmd_vel_timeout: 2.0
   attachments:
     - name: front_fender
       type: j100.fender
