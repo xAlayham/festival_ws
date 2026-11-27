@@ -4,8 +4,9 @@ from rclpy.node import Node
 from ros_gz_interfaces.srv import SetEntityPose
 from festival_interface.msg import Incident
 
-ACTORS = [('actor_10', -6.5, -3.9), ('actor_40', -6.31, -0.49), ('actor_0', -6.3, -4.64),
-          ('actor_5', 0.59, -6.49), ('actor_7', 2.77, -6.56), ('actor_29', 6.34, -3.05)]
+ACTORS = [('actor_10', -5.3, -3.9, -6.5, -3.9), ('actor_40', -5.11, -0.49, -6.31, -0.49),
+          ('actor_0', -5.1, -4.64, -6.3, -4.64), ('actor_5', 0.59, -5.29, 0.59, -6.49),
+          ('actor_7', 2.77, -5.36, 2.77, -6.56), ('actor_29', 5.14, -3.05, 6.34, -3.05)]
 
 
 class SosBeacon(Node):
@@ -27,8 +28,8 @@ class SosBeacon(Node):
         self.move.call_async(req)
 
     def send_sos(self):
-        name, x, y = random.choice(ACTORS)
-        self.move_icon(x, y, 2.4)
+        name, ax, ay, x, y = random.choice(ACTORS)
+        self.move_icon(ax, ay, 2.4)
         msg = Incident()
         msg.id = name
         msg.kind = 'sos'
