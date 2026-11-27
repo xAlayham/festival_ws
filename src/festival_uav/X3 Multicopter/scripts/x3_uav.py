@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 import math
 
-from geometry_msgs.msg import PointStamped, Twist
+from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import Bool
+from festival_interface.msg import Incident
 
 
 def clamp(value, limit):
@@ -22,8 +22,6 @@ class X3Uav(Node):
         p = self.declare_parameter
         self.cruise_height = p('cruise_height', 6.0).value      # m, clears stage/stalls/fence
         self.hover_height = p('hover_height', 4.0).value        # m, over the incident
-        self.incident_x = p('incident_x', 0.0).value            # m, world: the actor's spot
-        self.incident_y = p('incident_y', 5.0).value            # m, world: the actor's spot
         self.pos_tol = p('position_tolerance', 0.3).value       # m, "arrived" radius
         self.max_xy = p('max_horizontal_speed', 2.0).value      # m/s, per axis
         self.max_z = p('max_vertical_speed', 1.0).value         # m/s
@@ -37,16 +35,15 @@ class X3Uav(Node):
         self.cmd_pub = self.create_publisher(Twist, '/X3/gazebo/command/twist', 10)
         self.enable_pub = self.create_publisher(Bool, '/X3/enable', 10)
 
-        latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
-                             durability=DurabilityPolicy.TRANSIENT_LOCAL)
-        self.incident_pub = self.create_publisher(PointStamped, '/X3/incident_location', latched)
+        self.incident_pub = self.create_publisher(Incident, '/drone/incident', 10)
         self.create_subscription(Odometry, '/model/X3/odometry', self.odom_callback, 10)
+        self.create_subscription(Incident, '/festival/sos', self.sos_callback, 10)
 
         self.x = self.y = self.z = None     # drone position (world), None until odometry
         self.yaw = 0.0                      # drone heading (rad)
         self.home = None                    # (x, y) where the drone started
         self.stage = 'WAIT_ODOM'
-        self.incident = (self.incident_x, self.incident_y)
+        self.incident = None
 
         self.create_timer(0.05, self.control_loop)  # 20 Hz
         self.get_logger().info('X3 UAV node started, waiting for odometry')
@@ -56,18 +53,21 @@ class X3Uav(Node):
         self.x, self.y, self.z = p.x, p.y, p.z
         self.yaw = self.quaternion_to_yaw(msg.pose.pose.orientation)
 
+    def sos_callback(self, msg):
+        if self.stage == 'IDLE':
+            self.incident = msg
+            self.get_logger().info(f'SOS from {msg.id}, flying to ({msg.position.x:.1f}, {msg.position.y:.1f})')
+            self.stage = 'TAKEOFF'
+
     @staticmethod
     def quaternion_to_yaw(q):
         return math.atan2(2.0 * (q.w * q.z + q.x * q.y),
                           1.0 - 2.0 * (q.y * q.y + q.z * q.z))
 
-    def publish_incident(self, x, y):
-        msg = PointStamped()
-        msg.header.frame_id = 'world'
-        msg.header.stamp = self.get_clock().now().to_msg()
-        msg.point.x, msg.point.y = x, y
-        self.incident_pub.publish(msg)
-        self.get_logger().info(f'Incident at ({x:.1f}, {y:.1f}) sent to the UGV')
+    def publish_incident(self):
+        self.incident.stamp = self.get_clock().now().to_msg()
+        self.incident_pub.publish(self.incident)
+        self.get_logger().info(f'Incident {self.incident.id} sent to the UGV')
 
     def send_velocity(self, vx, vy, vz, yaw_rate):
         cmd = Twist()
@@ -110,26 +110,23 @@ class X3Uav(Node):
         if self.stage == 'WAIT_ODOM':
             if self.z is not None:
                 self.home = (self.x, self.y)
-                self.get_logger().info(
-                    f'Home at ({self.x:.1f}, {self.y:.1f}), taking off for the incident at '
-                    f'({self.incident[0]:.1f}, {self.incident[1]:.1f})')
+                self.get_logger().info(f'Home at ({self.x:.1f}, {self.y:.1f}), waiting for SOS')
                 self.stage = 'IDLE'
 
         elif self.stage == 'IDLE':
             self.enable_pub.publish(Bool(data=False))
-            self.stage = 'TAKEOFF'
 
         elif self.stage == 'TAKEOFF':
             if self.takeoff():
                 self.stage = 'GO_TO_INCIDENT'
 
         elif self.stage == 'GO_TO_INCIDENT':
-            if self.fly_to(self.incident[0], self.incident[1], self.cruise_height):
+            if self.fly_to(self.incident.position.x, self.incident.position.y, self.cruise_height):
                 self.stage = 'OVER_INCIDENT'
 
         elif self.stage == 'OVER_INCIDENT':
-            if self.fly_to(self.incident[0], self.incident[1], self.hover_height):
-                self.publish_incident(*self.incident)
+            if self.fly_to(self.incident.position.x, self.incident.position.y, self.hover_height):
+                self.publish_incident()
                 self.stage = 'RETURN_HOME'
 
         elif self.stage == 'RETURN_HOME':
@@ -138,11 +135,7 @@ class X3Uav(Node):
 
         elif self.stage == 'LAND':
             if self.land():
-                self.stage = 'DONE'
-
-        elif self.stage == 'DONE':
-            # Not IDLE: IDLE would take off again straight away.
-            self.enable_pub.publish(Bool(data=False))
+                self.stage = 'IDLE'
 
 def main():
     rclpy.init()

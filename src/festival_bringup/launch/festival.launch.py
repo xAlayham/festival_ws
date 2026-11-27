@@ -11,11 +11,11 @@ def generate_launch_description():
     clearpath_nav2 = os.path.join(get_package_share_directory('clearpath_nav2_demos'), 'launch')
     bridge_cfg = os.path.join(get_package_share_directory('festival_comms'), 'config', 'fake.yaml')
     setup_path = os.path.expanduser('~/clearpath/')
-    x3_dir = os.path.join(os.path.dirname(os.path.dirname(get_package_prefix('festival_bringup'))),
-                          'src', 'festival_uav', 'X3 Multicopter')
+    ws = os.path.dirname(os.path.dirname(get_package_prefix('festival_bringup')))
+    x3_dir = os.path.join(ws, 'src', 'festival_uav', 'X3 Multicopter')
 
     world_arg = DeclareLaunchArgument('world_path',
-        default_value=os.path.expanduser('~/projects/festival_ws/festival_world/festival'))
+        default_value=os.path.join(ws, 'festival_world', 'festival'))
 
     world = GroupAction([
         IncludeLaunchDescription(os.path.join(clearpath_gz, 'gz_sim.launch.py'),
@@ -68,7 +68,7 @@ def generate_launch_description():
                  arguments=['/world/festival/set_pose@ros_gz_interfaces/srv/SetEntityPose',
                             '/world/festival/create@ros_gz_interfaces/srv/SpawnEntity']),
             Node(package='festival_comms', executable='sos_beacon', parameters=[{'use_sim_time': True}],
-                 output='screen', emulate_tty=True, remappings=[('/festival/sos', '/drone/incident')]),
+                 output='screen', emulate_tty=True),
             Node(package='festival_ugv', executable='cargo_display',
                  parameters=[{'use_sim_time': True}], output='screen', emulate_tty=True,
                  remappings=[('/tf', '/j100_0000/tf'), ('/tf_static', '/j100_0000/tf_static')]),
