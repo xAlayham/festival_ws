@@ -90,16 +90,7 @@ def main():
 
     rclpy.try_shutdown()
 
-    if result == TaskResult.SUCCEEDED:
-        sys.exit(0)
-    elif result == TaskResult.FAILED:
-        sys.exit(1)
-    elif result == TaskResult.CANCELED:
-        sys.exit(1)
-    elif result == TaskResult.UNKNOWN:
-        sys.exit(1)
-    else:
-        sys.exit(1)
+    sys.exit(0 if result == TaskResult.SUCCEEDED else 1)
 
 
 if __name__ == '__main__':
