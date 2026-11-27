@@ -1,7 +1,6 @@
 festival_comms:
   ros__parameters:
     drone.incident_topic: "/drone/incident"
-    drone.crowd_map_topic: "/drone/crowd_map"
     ground_robot.goal_topic: "/robot/goal"
     ground_robot.status_topic: "/robot/status"
     shared.frame_id: "map"

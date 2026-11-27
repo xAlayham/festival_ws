@@ -12,7 +12,6 @@ setup(
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
-        (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -23,8 +22,6 @@ setup(
     entry_points={
         'console_scripts': [
             'bridge = festival_comms.bridge:main',
-            'fake_drone = festival_comms.fake_drone:main',
-            'fake_robot = festival_comms.fake_robot:main',
             'sos_beacon = festival_comms.sos_beacon:main',
         ],
     },

@@ -1,8 +1,0 @@
-festival_comms:
-  ros__parameters:
-    drone.incident_topic: "todoincidenttopic"
-    drone.crowd_map_topic: "todocrowdmaptopic"
-    ground_robot.goal_topic: "todorobotgoaltopic"
-    ground_robot.status_topic: "todorobotstatus"
-    shared.frame_id: "map"
-    shared.stale_after_s: 5.0
