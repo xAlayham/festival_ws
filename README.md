@@ -25,3 +25,11 @@ ros2 launch festival_bringup festival.launch.py world_path:=$HOME/festival_ws/fe
 
 Give the world path without '.sdf'. Everything starts from this one command, in stages, so wait about 90 seconds. 
 Press play in Gazebo if it is paused.
+
+quick command brief: 
+sudo apt-get update
+sudo apt-get install ros-jazzy-clearpath-simulator ros-jazzy-clearpath-nav2-demos
+mkdir -p ~/clearpath && cp ~/festival_ws/src/festival_ugv/config/robot.yaml ~/clearpath/robot.yaml
+cd ~/festival_ws && colcon build && source install/setup.bash
+ros2 launch festival_bringup festival.launch.py world_path:=$HOME/festival_ws/festival_world/festival
+
