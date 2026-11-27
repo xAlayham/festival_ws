@@ -37,32 +37,40 @@ class CargoDisplay(Node):
             req.entity_factory.pose.position.z = 0.07
             self.spawn.call_async(req)
 
-    def place(self, forward, z):
+    def robot(self):
         try:
             t = self.tf.lookup_transform('world', 'base_link', Time()).transform
         except Exception:
-            return
-        yaw = 2 * math.atan2(t.rotation.z, t.rotation.w)
+            return None
+        return t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+
+    def place(self, x, y, yaw, z):
         for name, side in zip(self.boxes, [0.1, -0.1]):
             req = SetEntityPose.Request()
             req.entity.name = name
             req.entity.type = 2
-            req.pose.position.x = t.translation.x + forward * math.cos(yaw) - side * math.sin(yaw)
-            req.pose.position.y = t.translation.y + forward * math.sin(yaw) + side * math.cos(yaw)
+            req.pose.position.x = x - side * math.sin(yaw)
+            req.pose.position.y = y + side * math.cos(yaw)
             req.pose.position.z = z
-            req.pose.orientation = t.rotation
+            req.pose.orientation.z = math.sin(yaw / 2)
+            req.pose.orientation.w = math.cos(yaw / 2)
             self.move.call_async(req)
 
     def follow(self):
-        if self.carrying:
-            self.place(0.0, 0.38)
+        r = self.robot()
+        if self.carrying and r:
+            self.place(*r, 0.38)
 
     def status_callback(self, msg):
         if msg.cargo and not self.carrying:
             self.carrying = True
         elif not msg.cargo and self.carrying:
             self.carrying = False
-            self.place(0.0, 0.07)
+            r = self.robot()
+            if r:
+                x, y, _ = r
+                d = math.hypot(x, y)
+                self.place(x - 0.7 * x / d, y - 0.7 * y / d, math.atan2(-y, -x), 0.07)
             self.new_boxes()
 
 
