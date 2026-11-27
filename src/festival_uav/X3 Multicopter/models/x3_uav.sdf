@@ -173,13 +173,6 @@
       </rotorConfiguration>
     </plugin>
 
-    <!-- Renders camera images. festival.sdf has no Sensors system, so it is loaded here.
-         If gz-sim-sensors-system is ever added to the world file, delete this block
-         (two copies would render every camera twice). -->
-    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
-      <render_engine>ogre2</render_engine>
-    </plugin>
-
     <!-- Pose/velocity on /model/X3/odometry -->
     <plugin filename="gz-sim-odometry-publisher-system"
             name="gz::sim::systems::OdometryPublisher">
